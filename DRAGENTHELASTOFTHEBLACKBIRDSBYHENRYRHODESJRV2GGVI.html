@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAGEN: The Last of the Black Birds — Landing Page</title>
+  <meta name="description" content="DRAGEN: The Last of the Black Birds (Part One) — a mythic fantasy journey. Get the book + bonus reader gift." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="DRAGEN: The Last of the Black Birds (Part One)" />
+  <meta property="og:description" content="A forgotten legend. A last name in the sky. A destiny that won’t stay buried." />
+  <meta property="og:type" content="website" />
+  
+  <style>
+    :root {
+      --bg: #07060a;
+      --panel: #0e0b14;
+      --text: #f5f2ff;
+      --muted: #b9b2d6;
+      --brand: #7c3aed;        /* purple */
+      --brand2: #fbbf24;       /* gold */
+      --stroke: rgba(255, 255, 255, .10);
+      --shadow: 0 20px 60px rgba(0, 0, 0, .45);
+      --radius: 18px;
+      --max: 1100px;
+      --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 600px at 80% 10%, rgba(124, 58, 237, .2), transparent 55%),
+        radial-gradient(900px 600px at 10% 70%, rgba(251, 191, 36, .1), transparent 60%),
+        linear-gradient(180deg, #050409 0%, #090612 55%, #050409 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; transition: 0.2s; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 28px 18px 80px; }
+
+    /* NAV */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 14px 0;
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 6, 10, 0.8);
+      backdrop-filter: blur(12px);
+    }
+    .brandmark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: radial-gradient(circle at 30% 20%, rgba(251, 191, 36, .55), transparent 45%),
+                  radial-gradient(circle at 70% 80%, rgba(124, 58, 237, .70), transparent 55%),
+                  rgba(255, 255, 255, .06);
+      border: 1px solid var(--stroke);
+    }
+    .brandtext { font-weight: 700; letter-spacing: .4px; }
+    .navlinks { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+    .navlinks a { text-decoration: none; }
+    .navlinks a:hover { color: var(--brand2); }
+
+    /* HERO */
+    .hero {
+      margin-top: 40px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .03));
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .heroText { padding: 40px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(0, 0, 0, .25);
+      color: var(--muted); font-size: 13px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 99px;
+      background: radial-gradient(circle, var(--brand2), var(--brand));
+      box-shadow: 0 0 12px var(--brand);
+    }
+    h1 {
+      font-family: var(--serif);
+      margin: 20px 0 12px;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.1;
+    }
+    .sub { color: var(--muted); font-size: 18px; margin-bottom: 30px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 14px 24px; border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .06);
+      text-decoration: none; font-weight: 700;
+      transition: all 0.2s;
+    }
+    .btnPrimary {
+      background: linear-gradient(90deg, var(--brand), #9061f9);
+      color: white; border: none;
+    }
+    .btnPrimary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3); }
+
+    /* MEDIA SECTION */
+    .heroMedia { display: flex; flex-direction: column; height: 100%; position: relative; }
+    .hero-art-placeholder { 
+      width: 100%; 
+      aspect-ratio: 2/3; 
+      background: #0a0a0f; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-art-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .mediaPad { padding: 24px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+      padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--stroke);
+    }
+
+    /* AI VISUALIZER */
+    #visualizer { margin-top: 60px; text-align: center; }
+    .vis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+    @media (max-width: 768px) { .vis-grid { grid-template-columns: 1fr; } }
+    .vis-card { aspect-ratio: 1; border-radius: 12px; overflow: hidden; position: relative; background: #120a1f; border: 1px solid var(--stroke); }
+    .vis-card img { width: 100%; height: 100%; object-fit: cover; }
+    .loading-overlay { 
+      position: absolute; inset: 0; background: rgba(0,0,0,0.6); 
+      display: flex; align-items: center; justify-content: center; 
+      z-index: 10;
+    }
+
+    /* ORACLE INTERACTIVE */
+    .oracle-box {
+      margin-top: 60px; padding: 40px; text-align: center;
+      background: radial-gradient(circle at center, rgba(124, 58, 237, 0.1), transparent);
+    }
+    .oracle-input {
+      width: 100%; max-width: 500px; padding: 16px; 
+      background: rgba(255,255,255,0.05); border: 1px solid var(--stroke);
+      border-radius: 12px; color: white; font-size: 16px; margin: 20px 0;
+    }
+    .oracle-response {
+      font-style: italic; color: var(--brand2); min-height: 1.6em; margin-top: 20px;
+    }
+
+    /* BOOK DETAIL SECTION */
+    .book-detail-section { padding: 40px; margin-top: 60px; }
+    .rating-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--brand2); }
+    .stars { display: flex; gap: 4px; cursor: pointer; }
+    .star { transition: transform 0.2s; }
+    .star:hover { transform: scale(1.3); }
+    
+    .malaika-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .malaika-chip {
+      padding: 6px 14px; border-radius: 10px; border: 1px solid var(--stroke);
+      background: rgba(255,255,255,0.05); font-size: 14px; font-weight: 600;
+      transition: 0.3s; cursor: default;
+    }
+    .malaika-chip:hover { background: var(--brand); color: white; box-shadow: 0 0 15px var(--brand); }
+
+    .blurb-text { color: var(--muted); margin-top: 20px; line-height: 1.8; position: relative; }
+    .reveal-legend {
+      background: none; border: 1px solid var(--brand2); color: var(--brand2);
+      padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 700;
+      margin-top: 20px; transition: 0.2s;
+    }
+    .reveal-legend:hover { background: var(--brand2); color: #000; }
+    .legend-content { display: none; margin-top: 20px; }
+    .legend-content.active { display: block; animation: fadeIn 0.5s ease forwards; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* MEMORY GAME STYLES */
+    .game-section { padding: 60px 20px; margin-top: 60px; text-align: center; }
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 500px;
+      margin: 30px auto;
+      perspective: 1000px;
+    }
+    @media (max-width: 480px) { .game-grid { grid-template-columns: repeat(3, 1fr); } }
+    
+    .memory-card {
+      aspect-ratio: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .memory-card.flipped { transform: rotateY(180deg); }
+    .memory-card.matched { border-color: var(--brand2); box-shadow: 0 0 15px rgba(251, 191, 36, 0.3); cursor: default; }
+    
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border-radius: 12px;
+    }
+    .card-back { background: radial-gradient(circle, var(--panel), #000); }
+    .card-front { background: var(--panel); transform: rotateY(180deg); color: var(--brand2); }
+
+    .game-victory {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 0.8s ease;
+      background: rgba(124, 58, 237, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px dashed var(--brand);
+    }
+    .game-victory.active { display: block; }
+    .victory-actions { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 20px; }
+
+    /* FAQ */
+    .faq-container { max-width: 800px; margin: 60px auto; }
+    details { background: rgba(255,255,255,0.03); border: 1px solid var(--stroke); margin-bottom: 12px; border-radius: 12px; padding: 15px; }
+    summary { font-weight: bold; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: '+'; color: var(--brand2); }
+    details[open] summary::after { content: '-'; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--stroke); padding: 40px 0; margin-top: 80px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 14px; color: var(--muted); flex-wrap: wrap; gap: 20px; }
+
+    .loader {
+      border: 3px solid rgba(255,255,255,0.1);
+      border-top: 3px solid var(--brand2);
+      border-radius: 50%;
+      width: 24px; height: 24px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+
+<body>
+  <div class="wrap" id="top-anchor">
+    <!-- NAV -->
+    <header class="nav">
+      <a class="brandmark" href="#top-anchor">
+        <div class="logo"></div>
+        <span class="brandtext">DRAGEN</span>
+      </a>
+      <nav class="navlinks">
+        <a href="#story">Story</a>
+        <a href="#visuals">Visuals</a>
+        <a href="#book-details">Lore</a>
+        <a href="#oracle">Oracle</a>
+        <a href="#game">Trial</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main class="hero">
+      <div class="card heroText">
+        <span class="kicker"><span class="dot"></span> Part One • Mythic Fantasy Saga</span>
+        <h1>DRAGEN: <span style="color:var(--brand2)">The Last of the Black Birds</span></h1>
+        <p class="sub">A forgotten legend. A last name in the sky. A destiny that won’t stay buried.</p>
+        
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+          <a href="https://www.amazon.com/dp/B0G911V7F4?ref=cm_sw_r_ffobk_cso_cp_apin_dp_HVSD70NXCTXZHP38746E&ref_=cm_sw_r_ffobk_cso_cp_apin_dp_HVSD70NXCTXZHP38746E&social_share=cm_sw_r_ffobk_cso_cp_apin_dp_HVSD70NXCTXZHP38746E&bestFormat=true&titleSource=true" target="_blank" class="btn btnPrimary">Order on Amazon →</a>
+          <a href="#game" class="btn">The Bird Trial ✦</a>
+        </div>
+        <p style="font-size: 13px; color: var(--muted); margin-top: 20px;">Available now in Kindle & Paperback.</p>
+      </div>
+
+      <div class="card heroMedia">
+        <!-- Main Hero Visualizer - Using the provided specific prompt -->
+        <div id="heroCoverContainer" class="hero-art-placeholder" data-prompt="An ultra-realistic cinematic wide shot of an ancient futuristic dwelling built from massive black stone blocks, perfectly aligned and seamless with no visible mortar. Architecture inspired by Kemet and Andean megaliths. Stepped geometry and triangular forms. Sharp impossible precision. Surfaces etched with shallow geometric grooves that glow faintly violet. Sacred, silent, intelligent atmosphere. No people.">
+          <div class="loading-overlay"><div class="loader"></div></div>
+        </div>
+        <div class="mediaPad">
+          <div class="badges">
+            <span class="badge">Dark High Fantasy</span>
+            <span class="badge">Ancient Lore</span>
+            <span class="badge">New Release</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- AI VISUALIZER -->
+    <section id="visualizer">
+      <div style="margin-bottom: 30px;" id="visuals">
+        <h2 style="font-family: var(--serif); font-size: 32px; margin-bottom: 10px;">The Visual World</h2>
+        <p style="color: var(--muted);">AI-generated concept art of the world of the Black Birds.</p>
+      </div>
+      <div class="vis-grid" id="artGallery">
+        <div class="vis-card" data-prompt="Exterior cinematic wide shot of an ancient futuristic dwelling made of seamless massive black stone blocks. Kemet and Andean inspired megalithic architecture. Stepped geometry. Violet glowing geometric etchings. Sacred atmosphere. Ultra-realistic.">
+          <div class="loading-overlay"><div class="loader"></div></div>
+        </div>
+        <div class="vis-card" data-prompt="Interior focus on a central stone altar inside a black stone chamber. A vertical beam of light from the ceiling. Glowing violet geometric grooves on the walls. Impossible precision, ancient but advanced architecture. Cinematic lighting.">
+          <div class="loading-overlay"><div class="loader"></div></div>
+        </div>
+        <div class="vis-card" data-prompt="Macro detail of perfectly aligned massive black stone blocks. Impossible precision, no visible mortar. Subtle triangular stepped geometry. Shallow geometric grooves glowing faintly violet. Ultra-realistic cinematic high-detail render.">
+          <div class="loading-overlay"><div class="loader"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE ORACLE -->
+    <section id="oracle" class="card oracle-box" style="margin-top: 80px;">
+      <h2 style="font-family: var(--serif); font-size: 32px;">The Oracle of Shadows</h2>
+      <p style="color: var(--muted); max-width: 600px; margin: 10px auto;">Seek a prophecy from the Black Birds. What do you wish to know of your path?</p>
+      <input type="text" id="oracleInput" class="oracle-input" placeholder="e.g. Will I find the hidden city?">
+      <br>
+      <button onclick="askOracle()" id="oracleBtn" class="btn btnPrimary">Consult the Birds</button>
+      <div id="oracleResponse" class="oracle-response"></div>
+    </section>
+
+    <!-- INTERACTIVE BOOK DETAIL SECTION -->
+    <section id="book-details" class="card book-detail-section">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px;">
+        <div>
+          <h2 style="font-family: var(--serif); margin: 0; font-size: 36px;">DRAGEN The Last of the Black Birds: <span style="color: var(--brand2);">Part One</span></h2>
+          <p style="margin: 5px 0; color: var(--muted);">Paperback – Large Print, December 18, 2025</p>
+          <p style="margin: 0; font-weight: bold;">by Henry Rhodes Jr. (Author)</p>
+          <div class="rating-row">
+            <div class="stars" title="Rate this legend">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <span>5.0 out of 5 stars (1 review)</span>
+          </div>
+          <p style="margin-top: 10px; font-size: 14px; color: var(--brand2); border-left: 2px solid var(--brand2); padding-left: 10px;">Book 1 of 1: DRAGEN The Last of the Black Birds: Series</p>
+        </div>
+        <a href="https://www.amazon.com/dp/B0G911V7F4" target="_blank" class="btn btnPrimary">See All Formats</a>
+      </div>
+
+      <div class="blurb-text">
+        <p>Jade is one of ten <strong>Mala’ika</strong>—mythic beings created by God to shape the earth and guide Her first creations.</p>
+        
+        <div class="malaika-grid">
+          <span class="malaika-chip">Ja</span>
+          <span class="malaika-chip">Rawayya</span>
+          <span class="malaika-chip">Shudi</span>
+          <span class="malaika-chip">Zaki</span>
+          <span class="malaika-chip">Shunayya</span>
+          <span class="malaika-chip">Koren</span>
+          <span class="malaika-chip">Baki</span>
+          <span class="malaika-chip">Ruwan</span>
+          <span class="malaika-chip">Fari</span>
+        </div>
+
+        <p>Alongside his siblings, they serve as the guardians of life, culture, tradition, and the birth of civilization itself, back when the world was still one vast land.</p>
+        
+        <button class="reveal-legend" onclick="toggleLegend()">Reveal the Full Legend</button>
+
+        <div id="legendContent" class="legend-content">
+          <p>But God has bigger plans. When the earth begins to shift beneath their feet, the Mala’ika are sent on separate migrations across the forming continents, each charged with guiding their tribes through unimaginable trials. Some journeys are peaceful. Others are brutal.</p>
+          <p>Step into a world where angels have scales, creation breathes with divine intention, and the line between myth and truth blurs. Through Jade’s humor, joy, and sometimes grim honesty, you’ll witness a saga of loyalty, loss, destiny—and a darkness rising where no one expected.</p>
+          <h3 style="color: var(--brand2); font-family: var(--serif);">A new world is being born. And not all of God’s children will survive it.</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIRD MEMORY GAME SECTION -->
+    <section id="game" class="card game-section">
+      <h2 style="font-family: var(--serif); font-size: 32px; margin-bottom: 10px;">The Trial of the Wings</h2>
+      <p style="color: var(--muted);">The Black Birds demand focus. Match the winged messengers to reveal the path to more legends.</p>
+      
+      <div class="game-grid" id="gameGrid">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <div id="victoryScreen" class="game-victory">
+        <h3 style="color: var(--brand2); font-family: var(--serif); font-size: 28px;">The Trial is Complete</h3>
+        <p style="margin-bottom: 20px;">You have the focus of a Mala’ika. Now, discover where it all began.</p>
+        
+        <div class="victory-actions">
+          <a href="https://www.amazon.com/Lox-Origin-Henry-Rhodes-Jr/dp/B08RH2C5DQ/ref=sr_1_4?dib=eyJ2IjoiMSJ9.D9I7ZNMF3Jl7tP_1blcAAnXOI2lF2kShkMpLT9IG53BqJSeuNoZj5zG_2Kha1IZjHwj9GY1okMDWNeihUMh7h-ZHBVhL-257V-Jh_zT35yC7q_PSds4v4sJeGgNvUFr7xTvJ-fwiww1jntBA_gG5_Cpln_koRKirEiCQGQ603AusvxQ1RAp9BEh6ScxqX0mk.Vrmkm2JP0ffTytvkQg_ugdBlDqgDPxnHGji6WBu6338&dib_tag=se&qid=1766800952&refinements=p_27%3AHenry+Rhodes++Jr.&s=books&sr=1-4&text=Henry+Rhodes++Jr." target="_blank" class="btn btnPrimary" style="font-size: 1.1rem; width: 100%; max-width: 320px;">
+            Explore "Lox Origin" on Amazon
+          </a>
+          <a href="mailto:Henryrhodes_15@aol.com" class="btn" style="font-size: 14px; opacity: 0.8;">
+            Connect with Henry Rhodes Jr.
+          </a>
+        </div>
+
+        <button onclick="initGame()" class="btn" style="margin-top: 20px; font-size: 13px; border: none;">Reset Trial</button>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-container">
+      <h2 style="text-align: center; font-family: var(--serif); font-size: 32px; margin-bottom: 30px;">The Archives (FAQ)</h2>
+      <details>
+        <summary>Is this a standalone book?</summary>
+        <p>No, this is Part One of the Black Birds Saga. The journey is just beginning.</p>
+      </details>
+      <details>
+        <summary>Where can I find the audiobook?</summary>
+        <p>The audiobook is currently in production and is expected to fly in late 2025.</p>
+      </details>
+      <details>
+        <summary>Are there signed copies available?</summary>
+        <p>Special edition signed hardbacks will be available via the author's shop starting next month.</p>
+      </details>
+    </section>
+
+    <footer>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span>&copy; 2026 The Black Birds Saga. All rights reserved.</span>
+        <span style="opacity: 0.6; font-size: 11px; letter-spacing: 0.5px;">This page was designed by V2Gmultimedia GVI V2G</span>
+      </div>
+      <div style="display: flex; gap: 20px; align-items: center;">
+        <a href="https://www.instagram.com/hennyonthepen/" target="_blank">Instagram</a>
+        <a href="https://www.amazon.com/Lox-Origin-Henry-Rhodes-Jr/dp/B08RH2C5DQ/ref=sr_1_4?dib=eyJ2IjoiMSJ9.D9I7ZNMF3Jl7tP_1blcAAnXOI2lF2kShkMpLT9IG53BqJSeuNoZj5zG_2Kha1IZjHwj9GY1okMDWNeihUMh7h-ZHBVhL-257V-Jh_zT35yC7q_PSds4v4sJeGgNvUFr7xTvJ-fwiww1jntBA_gG5_Cpln_koRKirEiCQGQ603AusvxQ1RAp9BEh6ScxqX0mk.Vrmkm2JP0ffTytvkQg_ugdBlDqgDPxnHGji6WBu6338&dib_tag=se&qid=1766800952&refinements=p_27%3AHenry+Rhodes++Jr.&s=books&sr=1-4&text=Henry+Rhodes++Jr." target="_blank">Lox Origin</a>
+        <a href="#top-anchor" style="color: var(--brand2); font-weight: bold; text-decoration: none; border-bottom: 1px solid var(--brand2);">Back to Top ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const apiKey = ""; // Provided by environment
+
+    // Helper for exponential backoff
+    async function apiCallWithRetry(fn, retries = 5, initialDelay = 1000) {
+      let delay = initialDelay;
+      for (let i = 0; i < retries; i++) {
+        try {
+          return await fn();
+        } catch (err) {
+          if (i === retries - 1) throw err;
+          await new Promise(resolve => setTimeout(resolve, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // 1. GENERATE CONCEPT ART ON LOAD
+    async function generateArt() {
+      const containers = document.querySelectorAll('.vis-card, #heroCoverContainer');
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+      
+      for (const container of containers) {
+        const promptText = container.dataset.prompt;
+        
+        try {
+          const result = await apiCallWithRetry(async () => {
+            const response = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                instances: { prompt: promptText },
+                parameters: { sampleCount: 1 }
+              })
+            });
+            
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            
+            const text = await response.text();
+            if (!text) throw new Error('Empty response from image service');
+            return JSON.parse(text);
+          });
+
+          const base64 = result.predictions?.[0]?.bytesBase64Encoded;
+          if (base64) {
+            container.innerHTML = `<img src="data:image/png;base64,${base64}" alt="AI Concept Art">`;
+          } else {
+            throw new Error('No image data in response');
+          }
+        } catch (err) {
+          console.error("Art failed", err);
+          container.innerHTML = `<div style="padding:20px; color:gray; font-size:12px; text-align:center;">The mists are too thick to see...</div>`;
+        }
+      }
+    }
+
+    // 2. THE ORACLE (GEMINI 2.5)
+    async function askOracle() {
+      const input = document.getElementById('oracleInput');
+      const output = document.getElementById('oracleResponse');
+      const btn = document.getElementById('oracleBtn');
+      const userQuery = input.value.trim();
+
+      if (!userQuery) return;
+
+      btn.disabled = true;
+      btn.innerText = "Chanting...";
+      output.innerText = "The birds are gathering...";
+
+      const systemPrompt = "You are the Oracle of the Black Birds from the mythic fantasy world of 'DRAGEN'. Your tone is cryptic, mysterious, and atmospheric. Use metaphors related to birds, shadows, flight, and gold. Keep responses short (1-2 sentences). Answer the user's question as a prophecy.";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+      try {
+        const result = await apiCallWithRetry(async () => {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: userQuery }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] }
+            })
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          
+          const text = await response.text();
+          if (!text) throw new Error('Empty response from Oracle');
+          return JSON.parse(text);
+        });
+
+        const prophecy = result.candidates?.[0]?.content?.parts?.[0]?.text || "The shadows remain silent.";
+        output.innerText = `"${prophecy}"`;
+      } catch (err) {
+        console.error("Oracle failed", err);
+        output.innerText = "The prophecy is clouded. Try again later.";
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Consult the Birds";
+      }
+    }
+
+    // 3. BOOK DETAIL INTERACTION
+    function toggleLegend() {
+      const content = document.getElementById('legendContent');
+      const btn = document.querySelector('.reveal-legend');
+      content.classList.toggle('active');
+      if (content.classList.contains('active')) {
+        btn.innerText = "Conceal the Truth";
+      } else {
+        btn.innerText = "Reveal the Full Legend";
+      }
+    }
+
+    // 4. MEMORY GAME LOGIC
+    const birdIcons = ['🪶', '🦅', '🦉', '🦜', '🦢', '🦚'];
+    let gameCards = [...birdIcons, ...birdIcons];
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let isProcessing = false;
+
+    function initGame() {
+      const grid = document.getElementById('gameGrid');
+      const victory = document.getElementById('victoryScreen');
+      grid.innerHTML = '';
+      victory.classList.remove('active');
+      matchedPairs = 0;
+      flippedCards = [];
+      isProcessing = false;
+
+      // Shuffle
+      gameCards.sort(() => Math.random() - 0.5);
+
+      gameCards.forEach((icon, index) => {
+        const card = document.createElement('div');
+        card.classList.add('memory-card');
+        card.dataset.icon = icon;
+        card.innerHTML = `
+          <div class="card-face card-back"></div>
+          <div class="card-front card-face">${icon}</div>
+        `;
+        card.addEventListener('click', () => handleCardClick(card));
+        grid.appendChild(card);
+      });
+    }
+
+    function handleCardClick(card) {
+      if (isProcessing || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+      card.classList.add('flipped');
+      flippedCards.push(card);
+
+      if (flippedCards.length === 2) {
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      isProcessing = true;
+      const [card1, card2] = flippedCards;
+
+      if (card1.dataset.icon === card2.dataset.icon) {
+        card1.classList.add('matched');
+        card2.classList.add('matched');
+        matchedPairs++;
+        flippedCards = [];
+        isProcessing = false;
+
+        if (matchedPairs === birdIcons.length) {
+          setTimeout(() => {
+            document.getElementById('victoryScreen').classList.add('active');
+          }, 600);
+        }
+      } else {
+        setTimeout(() => {
+          card1.classList.remove('flipped');
+          card2.classList.remove('flipped');
+          flippedCards = [];
+          isProcessing = false;
+        }, 1000);
+      }
+    }
+
+    window.onload = () => {
+      generateArt();
+      initGame();
+    };
+  </script>
+</body>
+</html>
